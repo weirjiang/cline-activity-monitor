@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://www.jetbrains.org/intellij/schema/plugin-descriptor">
+
+    <id>com.cline.monitor</id>
+    <name>Cline Activity Monitor</name>
+    <version>1.0.0</version>
+    <vendor>Cline</vendor>
+    <description>监控 Cline AI 编码助手的代码写入活动，统计 AI 代码占提交比例</description>
+
+    <idea-version since-build="253.31033" until-build="253.31033.*"/>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.vcs</depends>
+
+    <application-components>
+        <component>
+            <implementation-class>com.cline.monitor.ClineActivityMonitorPlugin</implementation-class>
+        </component>
+    </application-components>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="com.cline.monitor.storage.StatsStateComponent"/>
+        <checkinHandlerFactory implementation="com.cline.monitor.git.CommitCheckinHandlerFactory"/>
+        <notificationGroup id="Cline Activity Monitor" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <group id="ClineMonitor.Menu" text="Cline Monitor">
+            <add-to-group group="ToolsMenu" anchor="last"/>
+            <action id="ClineMonitor.ShowStats" class="com.cline.monitor.action.ShowStatsAction" text="Show Statistics"/>
+            <action id="ClineMonitor.ClearStats" class="com.cline.monitor.action.ClearStatsAction" text="Clear Statistics"/>
+        </group>
+    </actions>
+
+</plugin>
